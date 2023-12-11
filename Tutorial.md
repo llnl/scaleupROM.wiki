@@ -3,7 +3,7 @@
 
 Syntax:
 ```
-main -i [input file] -f [key1=val1:key2=val2:...]
+main -i input_file -f key1=val1:key2=val2:...
 ```
 
 ## YAML input file
@@ -29,7 +29,7 @@ The corresponding solution is visualized with paraview file named `paraview_outp
 ### Overwriting an input option with forced input
 It is possible to overwrite an input option in runtime, not changing the original input file. This can be done by using forced input argument. The syntax is:
 ```
-main -i [input file] -f [key1=val1:key2=val2:...]
+main -i input_file -f key1=val1:key2=val2:...
 ```
 The command above will read the option from `input file`, overwrite the option `key1`, `key2`, ... to have a value `val1`, `val2`, ... respectively, then run the normal workflow. The YAML levels of `key1` is specified by `/`.
 For example, if we want to solve the same problem as above but with a different $k$,
