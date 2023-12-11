@@ -1,5 +1,6 @@
 # Main driver
 `bin/main` is the main executable that handles the entire workflow from sample generation to ROM prediction.
+
 Syntax:
 ```
 main -i [input file] -f [key1=val1:key2=val2:...]
