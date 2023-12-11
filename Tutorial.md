@@ -7,7 +7,7 @@
 cd examples/poisson
 ../../bin/main -i poisson.yml
 ```
-In essence, this solves FOM Poisson equation on a mesh file `meshes/test.4x4.mesh` with a right-hand side and a boundary condition defined as:
+In essence, this reads a mesh file `meshes/test.2x2.mesh`, refines it 5 times, and solves FOM Poisson equation with a right-hand side and a boundary condition defined as:
 $$-\nabla^2 u = \sin2\pi\left(kx + ky + kz + \theta\right)$$
 $$u = 0 \qquad \text{on } \partial D$$
 $$k = 2.5, \quad \theta = 0$$
