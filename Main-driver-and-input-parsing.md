@@ -12,6 +12,7 @@ cd examples/poisson
 ../../bin/main -i poisson.yml
 ```
 In essence, this reads a mesh file `meshes/test.2x2.mesh`, refines it 5 times, and solves FOM Poisson equation with a parameterized problem `poisson0`. The corresponding solution is visualized with paraview file named `paraview_output`, shown as below:
+
 <img src="https://github.com/LLNL/scaleupROM/assets/16692800/ee4c377a-d0c1-41df-822d-31555cfdc030" width=50%>
 
 ### Overwriting an input option with forced input
