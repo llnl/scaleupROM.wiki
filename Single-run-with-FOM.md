@@ -7,6 +7,8 @@ main:
 ```
 that (1) it is `single_run` mode, (2) FOM simulation will be run, and (3) Poisson equation will be solved.
 
+## Parameterized problem
+
 At `single_run` mode, the equation will be solved on a particular right-hand side function and boundary condition set by the parameterized problem. In `examples/poisson/poisson.yml`, the type of the parameterized problem is set as:
 ```
 parameterized_problem:
