@@ -39,3 +39,24 @@ will return a solution with $k=1.5$,
 <img src="https://github.com/LLNL/scaleupROM/assets/16692800/3a478343-1825-475b-9382-ee59adb8c472" width=50%>
 
 # Domain decomposition
+Domain decomposition option is set up in the input file as:
+```
+domain-decomposition:
+  type: interior_penalty
+```
+Currently either `interior_penalty` or `none` is supported:
+- `interior_penalty`: DG interface enforcement between subdomains
+- `none`: The interfaces between subdomains are considered continuous. The equation is solved on a unified large mesh.
+
+# Mesh options
+## SubMesh
+scaleupROM can use SubMesh feature for automatic decomposition, where you can simply specify one mesh filename. In the example of `examples/poisson/poisson.yml`,
+```
+mesh:
+  filename: meshes/test.2x2.mesh
+```
+The domain is then decomposed according to element attributes. (For element attribute and the mesh format, see [MFEM's documentation](https://mfem.org/mesh-format-v1.0/)).
+
+When using a single mesh file, it needs to cover the global, large scale domain and it cannot be built from unit cells in a bottom-up way.
+
+## Component Meshes
