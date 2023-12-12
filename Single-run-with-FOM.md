@@ -85,6 +85,8 @@ We defer the data format used for the global configuration to [here](Global-conf
 ```
 ../../bin/main -i poisson.component.yml
 ```
-saves the solution visualization on each subdomain at `paraview_output_0`, `paraview_output_1`, ... Currently, scaleupROM does not support saving the unified paraview when component meshes are used, and each subdomain paraview file has to be loaded one by one. Fortunately, [ParaView](https://www.paraview.org/) provides automatic python script generator to create a macro. For the example of `examples/poisson/poisson.component.yml`, you can import the macro file `examples/poisson/paraview_load.py` from ParaView. Running the macro will visualize the solution as below:
+saves the solution visualization on each subdomain at `paraview_output_0`, `paraview_output_1`, ... 
+
+Currently, scaleupROM does not support saving the unified paraview when component meshes are used, and each subdomain paraview file has to be loaded one by one. Fortunately, [ParaView](https://www.paraview.org/) provides automatic python script generator to create a macro. For the example of `examples/poisson/poisson.component.yml`, you can import the macro file `examples/poisson/paraview_load.py` from ParaView. Running the macro will visualize the solution as below:
 
 <img src="https://github.com/LLNL/scaleupROM/assets/16692800/c261e122-8515-4165-8caf-413fcd1d4060" width=50%>
