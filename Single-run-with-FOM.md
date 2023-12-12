@@ -30,7 +30,7 @@ If the parameter values are not specified, hard-coded default values are used in
 
 There are a variety of parameterized problems defined for each physics solver, which can be found in the source code [include/parameterized_problem.hpp](https://github.com/LLNL/scaleupROM/blob/main/include/parameterized_problem.hpp).
 
-It is possible to change these parameter values at runtime using forced inputs, as instructed [here](test). For example, if we want to solve the same problem as above but with a different $k$,
+It is possible to change these parameter values at runtime using forced inputs, as instructed [here](Main-driver-and-input-parsing#overwriting-an-input-option-with-forced-input). For example, if we want to solve the same problem as above but with a different $k$,
 ```
 ../../bin/main -i poisson.yml -f single_run/poisson0/k=1.5
 ```
