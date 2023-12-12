@@ -81,7 +81,7 @@ mesh:
       - name: "square-star"
         file: "meshes/square-star.mesh"
 ```
-We defer the data format used for the global configuration to [here](Global-configuration-data-format). Running the single run with this input file
+We defer the description of the data format used for the global configuration to [here](Global-configuration-data-format). Running the single run with this input file
 ```
 ../../bin/main -i poisson.component.yml
 ```
