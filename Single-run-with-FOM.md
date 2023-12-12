@@ -7,7 +7,7 @@ main:
 ```
 that (1) it is `single_run` mode, (2) FOM simulation will be run, and (3) Poisson equation will be solved.
 
-## Parameterized problem
+# Parameterized problem
 
 At `single_run` mode, the equation will be solved on a particular right-hand side function and boundary condition set by the parameterized problem. In `examples/poisson/poisson.yml`, the type of the parameterized problem is set as:
 ```
@@ -37,3 +37,5 @@ It is possible to change these parameter values at runtime using forced inputs, 
 will return a solution with $k=1.5$,
 
 <img src="https://github.com/LLNL/scaleupROM/assets/16692800/3a478343-1825-475b-9382-ee59adb8c472" width=50%>
+
+# Domain decomposition
