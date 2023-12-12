@@ -55,7 +55,9 @@ scaleupROM can use SubMesh feature for automatic decomposition, where you can si
 mesh:
   filename: meshes/test.2x2.mesh
 ```
-The domain is then decomposed according to element attributes. (For element attribute and the mesh format, see [MFEM's documentation](https://mfem.org/mesh-format-v1.0/)).
+The domain is then decomposed according to element attributes. (For element attribute and the mesh format, see [MFEM's documentation](https://mfem.org/mesh-format-v1.0/)). In the example of `examples/poisson/poisson.yml`, the domain is decomposed into 4 subdomains as shown below:
+
+<img src="https://github.com/LLNL/scaleupROM/assets/16692800/b0154a35-ce18-4c16-83e2-83b1332042d7" width=50%>
 
 When using a single mesh file, it needs to cover the global, large scale domain and it cannot be built from unit cells in a bottom-up way.
 
