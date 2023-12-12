@@ -62,3 +62,29 @@ The domain is then decomposed according to element attributes. (For element attr
 When using a single mesh file, it needs to cover the global, large scale domain and it cannot be built from unit cells in a bottom-up way.
 
 ## Component Meshes
+In case of using component meshes, we need to specify component mesh files and the global configuration file that specifies the global topology and boundaries. For example, in `examples/poisson/poisson.component.yml`,
+```
+mesh:
+  type: component-wise
+  uniform_refinement: 2
+  component-wise:
+    global_config: "config/2x2_config.h5"
+    components:
+      - name: "empty"
+        file: "meshes/square.mesh"
+      - name: "square-circle"
+        file: "meshes/square-circle.mesh"
+      - name: "square-square"
+        file: "meshes/square-square.mesh"
+      - name: "square-triangle"
+        file: "meshes/square-triangle.mesh"
+      - name: "square-star"
+        file: "meshes/square-star.mesh"
+```
+We defer the data format used for the global configuration to . Running the single run with this input file
+```
+../../bin/main -i poisson.component.yml
+```
+saves the solution visualization on each subdomain at `paraview_output_0`, `paraview_output_1`, ...
+
+<img src="https://github.com/LLNL/scaleupROM/assets/16692800/c261e122-8515-4165-8caf-413fcd1d4060" width=50%>
