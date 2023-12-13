@@ -69,3 +69,28 @@ Running the example input file above
 will collect $3\times4=12$ samples with different `single_run/poisson0/k` values and `mesh/component-wise/global_config` files.
 
 # Random sampling
+`base` sample generation can suffer the curse of dimensionality with a large number of sampling parameters. Using `random` sample generator can set the total number of samples and pick sample values randomly from the given ranges.
+
+The example `examples/poisson/poisson.sample.random.yml` shows the input for generating 5 samples over random `single_run/poisson0/k` values and `mesh/component-wise/global_config` files:
+```
+sample_generation:
+  type: random
+  random_sample_generator:
+    number_of_samples: 5
+  parameters:
+    - key: single_run/poisson0/k
+      type: double
+      minimum: 2.0
+      maximum: 3.0
+    - key: mesh/component-wise/global_config
+      type: filename
+      minimum: 1
+      maximum: 4
+      format: "config/sample.config-%02d.h5"
+```
+The probability distribution of each sampling parameter is uniform within the range between `minimum` and `maximum`. To see the sampling result of `random` sample generator, run the following command:
+```
+../../bin/main -i poisson.sample.random.yml
+```
+
+# Snapshot outputs according to subdomain training type
