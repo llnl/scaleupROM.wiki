@@ -4,6 +4,7 @@
 > cd examples/poisson
 > ../../bin/main -i poisson.yml
 > ../../bin/main -i poisson.yml -f single_run/poisson0/k=1.5
+> ../../bin/main -i poisson.component.yml
 > ```
 
 The `main` category in the input file specifies the mode of `main` and the type of the solver. For example, `examples/poisson/poisson.yml` specifies,
@@ -17,7 +18,7 @@ that (1) it is `single_run` mode, (2) FOM simulation will be run, and (3) Poisso
 
 # Parameterized problem
 
-At `single_run` mode, the equation will be solved on a particular right-hand side function and boundary condition set by the parameterized problem. In [](), we ran the following command:
+At `single_run` mode, the equation will be solved on a particular right-hand side function and boundary condition set by the parameterized problem. In the tutorial for [main driver](Main-driver-and-input-parsing#yaml-input-file), we ran the following command:
 ```
 cd examples/poisson
 ../../bin/main -i poisson.yml
