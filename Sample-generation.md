@@ -30,7 +30,7 @@ sample_generation:
       minimum: 2.0
       maximum: 3.0
 ```
-For each parameter listed, `base` sample generator creates an 1D uniform grid space between `minimum` and `maximum` with the specified `sample_size`. In sample generation, `base` sample generator replaces the value of `key` in the input file, and executes a single-run. Running the main driver with this input file
+For each parameter listed, `base` sample generator creates an 1D uniform grid space between `minimum` and `maximum` with the specified `sample_size`. In sample generation, `base` sample generator replaces the value of the input option `key` with a sample value, and executes a single-run. Running the main driver with this input file
 ```
 cd examples/poisson/
 ../../bin/main -i poisson.sample.yml
