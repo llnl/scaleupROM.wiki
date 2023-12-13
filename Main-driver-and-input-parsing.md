@@ -1,3 +1,11 @@
+> # TL;DR
+> In this tutorial, we run the following commands:
+> ```
+> cd examples/poisson
+> ../../bin/main -i poisson.yml
+> ../../bin/main -i poisson.yml -f visualization/file_path/prefix=other_output
+> ```
+
 `bin/main` is the main executable that handles the entire workflow from sample generation to ROM prediction.
 
 Syntax:
