@@ -101,6 +101,13 @@ We defer the description of the data format used for the global configuration to
 ```
 saves the solution visualization on each subdomain at `paraview_output_0`, `paraview_output_1`, ... 
 
-Currently, scaleupROM does not support saving the unified paraview when component meshes are used, and each subdomain paraview file has to be loaded one by one. Fortunately, [ParaView](https://www.paraview.org/) provides automatic python script generator to create a macro. For the example of `examples/poisson/poisson.component.yml`, you can import the macro file `examples/poisson/paraview_load.py` from ParaView. Running the macro will visualize the solution as below:
+Currently, scaleupROM does not support saving the unified paraview when component meshes are used, and each subdomain paraview file has to be loaded one by one. Fortunately, [ParaView](https://www.paraview.org/) provides automatic python script generator to create a macro. For the example of `examples/poisson/poisson.component.yml`, you can import the macro file `examples/poisson/paraview_load.py` from ParaView. **NOTE:** before importing the macro file on ParaView, specify the path to visualization directories at the first line of `examples/poisson/paraview_load.py`:
+```
+### Set the root directory where paraview_output_0, ... are located.
+root_dir = '/absolute/path/to/your/paraview/output'
+
+```
+
+Running the macro will visualize the solution as below:
 
 <img src="https://github.com/LLNL/scaleupROM/assets/16692800/c261e122-8515-4165-8caf-413fcd1d4060" width=50%>
