@@ -37,7 +37,7 @@ cd examples/poisson/
 ```
 executes three single-runs that solve for Poisson equation with a sample value for parameter `single_run/poisson0/k`.
 
-Technically, any option within the input file can be chosen as a sampling parameter. Currently, however, we only support `double` and `filename` type of input options. The example `examples/poisson/poisson.sample.2d.yml` samples over global configuration files for component meshes as an additional parameter:
+Technically, any option within the input file can be chosen as a sampling parameter. Currently, however, we only support `double` and `filename` type of input options. The example `examples/poisson/poisson.sample.2d.yml` samples over global configuration files as an additional parameter:
 ```
 sample_generation:
   parameters:
