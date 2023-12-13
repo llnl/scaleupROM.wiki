@@ -9,7 +9,7 @@ There are two types of sampling:
 - `base` sample generator that samples over uniform grid points on parameter space
 - `random` sample generator that randomly choose the parameter values over a uniform random distribution
 
-# `base` sample generator
+# Base sample generator
 
 In the example of `examples/poisson/poisson.sample.yml`, we use `base` sample generator, saving snapshots in the name of `poisson0`,
 ```
