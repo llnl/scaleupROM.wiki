@@ -1,6 +1,8 @@
 > # TL;DR
-> In this tutorial, we run two commands:
+> In this tutorial, we run the following commands:
 > ```
+> cd examples/poisson
+> ../../bin/main -i poisson.yml
 > ../../bin/main -i poisson.yml -f single_run/poisson0/k=1.5
 > ```
 
@@ -15,7 +17,12 @@ that (1) it is `single_run` mode, (2) FOM simulation will be run, and (3) Poisso
 
 # Parameterized problem
 
-At `single_run` mode, the equation will be solved on a particular right-hand side function and boundary condition set by the parameterized problem. In `examples/poisson/poisson.yml`, the type of the parameterized problem is set as:
+At `single_run` mode, the equation will be solved on a particular right-hand side function and boundary condition set by the parameterized problem. In [](), we ran the following command:
+```
+cd examples/poisson
+../../bin/main -i poisson.yml
+```
+In `examples/poisson/poisson.yml`, the type of the parameterized problem is set as:
 ```
 parameterized_problem:
   name: poisson0
