@@ -1,3 +1,9 @@
+> # TL;DR
+> In this tutorial, we run two commands:
+> ```
+> ../../bin/main -i poisson.yml -f single_run/poisson0/k=1.5
+> ```
+
 The `main` category in the input file specifies the mode of `main` and the type of the solver. For example, `examples/poisson/poisson.yml` specifies,
 ```
 main:
