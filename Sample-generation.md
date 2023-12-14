@@ -1,3 +1,13 @@
+> # TL;DR
+> In this section of tutorial, we run the following commands:
+> ```
+> cd examples/poisson/
+> ../../bin/main -i poisson.sample.yml
+> ../../bin/main -i poisson.sample.2d.yml
+> ../../bin/main -i poisson.sample.random.yml
+> ../../bin/main -i poisson.sample.yml -f model_reduction/subdomain_training=individual
+> ```
+
 In order to run sample generation, we set the option `main/mode` to be `sample_generation` in the input file. In the example of `examples/poisson/poisson.sample.yml`,
 ```
 main:
@@ -103,7 +113,7 @@ The subdomain training type is specified in the input file as `model_reduction/s
 model_reduction:
   subdomain_training: universal
 ```
-All previous examples were using universal subdomain training. The resulting snapshots are saved per each reference component mesh as shown below:
+All previous examples were using universal subdomain training. The resulting snapshots are saved per each reference component mesh such as below:
 
 <img width="50%" alt="Screenshot 2023-12-13 at 8 39 47 PM" src="https://github.com/LLNL/scaleupROM/assets/16692800/dcc459cf-557b-432a-8d09-10fea222920b">
 
