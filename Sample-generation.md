@@ -94,3 +94,25 @@ The probability distribution of each sampling parameter is uniform within the ra
 ```
 
 # Snapshot outputs according to subdomain training type
+Sample generators save the snapshots differently according to the subdomain training type. There are two types of subdomain training type:
+- `universal`: the snapshots are saved per each reference component mesh. POD basis will be also trained per each component.
+- `individual`: given the global domain, individual subdomains are considered as reference components. The snapshots are saved per each individual subdomain.
+
+The subdomain training type is specified in the input file as `model_reduction/subdomain_training`:
+```
+model_reduction:
+  subdomain_training: universal
+```
+All previous examples were using universal subdomain training. The resulting snapshots are saved per each reference component mesh as shown below:
+
+<img width="50%" alt="Screenshot 2023-12-13 at 8 39 47 PM" src="https://github.com/LLNL/scaleupROM/assets/16692800/dcc459cf-557b-432a-8d09-10fea222920b">
+
+With `individual` subdomain training, the snapshots are saved per each subdomain named as `dom0`, `dom1`, .... Running the following command
+```
+../../bin/main -i poisson.sample.yml -f model_reduction/subdomain_training=individual
+```
+will return the following output:
+
+<img width="50%" alt="Screenshot 2023-12-13 at 8 45 38 PM" src="https://github.com/LLNL/scaleupROM/assets/16692800/f0ce57c4-7af3-45f7-8a41-a4a323b43454">
+
+**NOTE:** sample generation for `individual` subdomain training works only when the global domain does not change: when the global domain mesh file or global configuration file is not sampled.
