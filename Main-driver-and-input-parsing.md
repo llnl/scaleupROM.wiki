@@ -13,7 +13,7 @@ Syntax:
 main -i input_file -f key1=val1:key2=val2:...
 ```
 
-## YAML input file
+# YAML input file
 `bin/main` mainly takes the options from a YAML-based input file. One example of running a full order model (FOM) single prediction of Poisson equation can be found in `examples/poisson`. From the built directory,
 ```
 cd examples/poisson
@@ -23,7 +23,7 @@ In essence, this reads a mesh file `meshes/test.2x2.mesh`, refines it 5 times, a
 
 <img src="https://github.com/LLNL/scaleupROM/assets/16692800/ee4c377a-d0c1-41df-822d-31555cfdc030" width=50%>
 
-## Overwriting an input option with forced input
+# Overwriting an input option with forced input
 It is possible to overwrite an input option in runtime, not changing the original input file. This can be done by using forced input argument. The syntax is:
 ```
 main -i input_file -f key1=val1:key2=val2:...
