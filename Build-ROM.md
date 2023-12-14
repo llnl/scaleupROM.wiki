@@ -1,4 +1,4 @@
-By "building ROM", we here refer to the Galerkin projection of the governing equation onto the ROM basis subspace. This is specified in the input file as `main/mode`,
+By "building ROM", we here refer to the Galerkin projection of the governing equation onto the ROM basis subspace that are obtained from training ROM stage. This is specified in the input file as `main/mode`,
 ```
 main:
   mode: build_rom
