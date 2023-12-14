@@ -5,3 +5,4 @@ Welcome to the scaleupROM wiki!
 - [Main driver and input parsing](Main-driver-and-input-parsing)
 - [Single run: with FOM](Single-run-with-FOM)
 - [Sample generation](Sample-generation)
+- [Train ROM](Train-ROM)
