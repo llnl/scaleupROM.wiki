@@ -6,3 +6,4 @@ Welcome to the scaleupROM wiki!
 - [Single run: with FOM](Single-run-with-FOM)
 - [Sample generation](Sample-generation)
 - [Train ROM](Train-ROM)
+- [Build ROM](Build-ROM)
