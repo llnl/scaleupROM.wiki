@@ -36,6 +36,7 @@ indicates that the ROM will be solved with a direct LU solver, with the system s
   - `spd`: symmetric positive definite
   - `sid`: symmetric indefinite
   - `us`: unsymmetric
+
 **NOTE:** only `direct` solver will use the input option `model_reduction/linear_system_type`.
 
 # Comparison with FOM
