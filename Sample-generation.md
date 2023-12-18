@@ -63,7 +63,7 @@ sample_generation:
       maximum: 4
       format: "config/sample.config-%02d.h5"
 ```
-For `filename` parameter, the `key` input option is set to a string that follows the `format` with an integer index. The integer index is chosen from 1D uniform grid space of size `sample_size` between `minimum` and `maximum` In this example, 4 global configuration files will be used for sampling:
+For `filename` parameter, the `key` input option is set to a string that follows the `format` with an integer index. The integer index is chosen from 1D uniform grid space of size `sample_size` between `minimum` and `maximum`. In this example, 4 global configuration files will be used for sampling:
 - `config/sample.config-01.h5`
 - `config/sample.config-02.h5`
 - `config/sample.config-03.h5`
