@@ -45,4 +45,4 @@ model_reduction:
   compare_solution:
     enabled: true
 ```
-The example of the [main workflow](Main-workflow)
+The example of the [main workflow](#Main-workflow)
