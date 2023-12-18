@@ -103,7 +103,7 @@ The probability distribution of each sampling parameter is uniform within the ra
 ../../bin/main -i poisson.sample.random.yml
 ```
 
-# Snapshot outputs according to subdomain training type
+# Subdomain training type
 Sample generators save the snapshots differently according to the subdomain training type. There are two types of subdomain training type:
 - `universal`: the snapshots are saved per each reference component mesh. POD basis will be also trained per each component.
 - `individual`: given the global domain, individual subdomains are considered as reference components. The snapshots are saved per each individual subdomain.
