@@ -28,6 +28,16 @@ cmake --build build
 cmake --install build
 ```
 
+## MFEM
+```
+cd /move/to/your/preferred/installation/directory
+git clone https://github.com/mfem/mfem.git
+cd ./mfem
+cmake .. -DBUILD_SHARED_LIBS=YES -DMFEM_USE_MPI=YES -DMFEM_USE_GSLIB=YES -DMFEM_USE_METIS=YES -DMFEM_USE_METIS_5=YES -DMFEM_USE_MUMPS=YES -DGSLIB_DIR="$LIB_DIR/gslib/build" -DMUMPS_DIR="$LIB_DIR/mumps/build/local"
+make -j 16
+```
+
+
 # yaml-cpp
 ```
 cd /move/to/your/preferred/installation/directory
