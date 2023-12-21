@@ -79,7 +79,7 @@ make
 sudo make install
 ```
 
-## GoogleTest
+## GoogleTest (optional)
 We use c++11 standard, which GoogleTest stopped supporting after version 1.12.1. We recommend to use the `release-1.12.1`.
 ```
 cd $LIB_DIR
@@ -87,7 +87,7 @@ git clone https://github.com/google/googletest
 cd ./googletest
 git checkout tags/release-1.12.1 -b v1.12.1
 mkdir ./build && cd ./build
-cmake .. -DCMAKE_INSTALL_PREFIX=$LIB_DIR/googletest-install
+cmake ..
 make
 sudo make install
 ```
