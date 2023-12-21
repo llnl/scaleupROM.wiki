@@ -1,3 +1,32 @@
+# MFEM and its dependencies
+
+## METIS/ParMETIS
+```
+cd /move/to/your/preferred/installation/directory
+wget -O parmetis-4.0.3.tar.gz https://github.com/LLNL/libROM/raw/master/dependencies/parmetis-4.0.3.tar.gz
+tar -zxvf parmetis-4.0.3.tar.gz
+cd ./parmetis-4.0.3
+make config
+make
+make install
+cd ./metis
+make config
+make
+make install
+```
+
+## MUMPS
+We use [mumps](https://github.com/scivision/mumps) repository, though it has a bug in its `FindMETIS.cmake`. We have the replacement file in our repository.
+```
+cd /move/to/your/preferred/installation/directory
+git clone https://github.com/scivision/mumps.git
+cd ./mumps
+git checkout v5.6.2.1
+wget -O cmake/FindMETIS.cmake https://github.com/LLNL/scaleupROM/raw/install/dependencies/FindMETIS.cmake
+cmake -B build -Dparmetis=YES -Dparallel=YES -DCMAKE_TLS_VERIFY=OFF
+cmake --build build
+```
+
 # yaml-cpp
 ```
 cd /move/to/your/preferred/installation/directory
