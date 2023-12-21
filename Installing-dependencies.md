@@ -1,5 +1,27 @@
 # MFEM and its dependencies
 
+## hypre
+```
+cd /move/to/your/preferred/installation/directory
+wget -O hypre-2.28.0.tar.gz https://github.com/hypre-space/hypre/archive/v2.28.0.tar.gz
+tar -zxvf hypre-2.28.0.tar.gz
+mv hypre-2.28.0 hypre
+cd ./hypre/src/
+./configure --disable-fortran
+make -j
+```
+
+## GSLIB
+```
+cd /move/to/your/preferred/installation/directory
+wget -O gslib-1.0.7.tar.gz https://github.com/gslib/gslib/archive/v1.0.7.tar.gz
+export MG=YES
+tar -zxvf gslib-1.0.7.tar.gz
+mv gslib-1.0.7 gslib
+cd ./gslib
+make CC=mpicc -j
+```
+
 ## METIS/ParMETIS
 ```
 cd /move/to/your/preferred/installation/directory
