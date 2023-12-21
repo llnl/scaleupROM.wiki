@@ -36,11 +36,11 @@ cd $LIB_DIR
 wget -O parmetis-4.0.3.tar.gz https://github.com/LLNL/libROM/raw/master/dependencies/parmetis-4.0.3.tar.gz
 tar -zxvf parmetis-4.0.3.tar.gz
 cd ./parmetis-4.0.3
-make config
+make config prefix=$LIB_DIR/parmetis-install
 make
 make install
 cd ./metis
-make config
+make config prefix=$LIB_DIR/metis-install
 make
 make install
 ```
@@ -62,7 +62,7 @@ cmake --install build
 ```
 cd $LIB_DIR
 git clone https://github.com/mfem/mfem.git
-cd ./mfem
+mkdir -p ./mfem/build && cd ./mfem/build
 cmake .. -DBUILD_SHARED_LIBS=YES -DMFEM_USE_MPI=YES -DMFEM_USE_GSLIB=YES -DMFEM_USE_METIS=YES -DMFEM_USE_METIS_5=YES -DMFEM_USE_MUMPS=YES -DGSLIB_DIR="$LIB_DIR/gslib/build" -DMUMPS_DIR="$LIB_DIR/mumps/build/local"
 make -j 16
 ln -s . include && ln -s . lib
@@ -74,7 +74,7 @@ ln -s . include && ln -s . lib
 cd $LIB_DIR
 git clone https://github.com/jbeder/yaml-cpp.git
 mkdir -p ./yaml-cpp/lib && cd ./yaml-cpp/lib
-cmake .. -DYAML_BUILD_SHARED_LIBS=on
+cmake .. -DYAML_BUILD_SHARED_LIBS=on -DCMAKE_INSTALL_PREFIX=$LIB_DIR/yaml-cpp-install
 make
 sudo make install
 ```
@@ -87,7 +87,7 @@ git clone https://github.com/google/googletest
 cd ./googletest
 git checkout tags/release-1.12.1 -b v1.12.1
 mkdir ./build && cd ./build
-cmake ..
+cmake .. -DCMAKE_INSTALL_PREFIX=$LIB_DIR/googletest-install
 make
 sudo make install
 ```
@@ -103,4 +103,25 @@ cmake .. -DCMAKE_TOOLCHAIN_FILE=../cmake/toolchains/simple.cmake -DCMAKE_BUILD_T
 RUN sudo make -j 16
 ```
 
+After all the prerequisite installation as above, the installation directory `$LIB_DIR` should look like:
+```
+$LIB_DIR
+|- hypre
+|- gslib
+|- parmetis-4.0.3
+|- parmetis-install
+|- metis-install
+|- mumps
+|- mfem
+|- yaml-cpp
+|- yaml-cpp-install
+|- googletest
+|- googletest-install
+|- libROM
+```
+
 # scaleupROM installation
+After the prerequisite installations above, we can install scaleupROM as follows:
+```
+
+```
