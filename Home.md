@@ -2,7 +2,7 @@ Welcome to the scaleupROM wiki!
 
 ## Installation
 
-- [Installing dependencies](Installing-dependencies)
+- [Installation](Installation)
 - [Using docker container](Using-docker-container)
 
 ## Tutorial
