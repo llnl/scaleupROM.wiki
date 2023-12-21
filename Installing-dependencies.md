@@ -25,6 +25,7 @@ git checkout v5.6.2.1
 wget -O cmake/FindMETIS.cmake https://github.com/LLNL/scaleupROM/raw/install/dependencies/FindMETIS.cmake
 cmake -B build -Dparmetis=YES -Dparallel=YES -DCMAKE_TLS_VERIFY=OFF
 cmake --build build
+cmake --install build
 ```
 
 # yaml-cpp
