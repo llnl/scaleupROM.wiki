@@ -122,5 +122,26 @@ $LIB_DIR
 # scaleupROM installation
 After the prerequisite installations above, we can install scaleupROM as follows:
 ```
-
+mv /path/to/preferred/location
+git clone https://github.com/LLNL/scaleupROM.git
+mkdir -p scaleupROM/build && cd scaleupROM/build
+cmake .. -DLIB_DIR=$LIB_DIR
+make
 ```
+
+If some of the prerequisites are installed somewhere else, you can specify each of them. For example, if mumps and yaml-cpp-install are located somewhere else, specify them as cmake variables:
+```
+cmake .. -DLIB_DIR=$LIB_DIR -DMUMPS_DIR=/path/to/mumps -DYAML_DIR=/path/to/yaml-cpp-installation
+```
+Following are the variables you can set as cmake variables:
+- `LIB_DIR`: Directory that contains all the prerequisites
+- `MFEM_DIR`: Path to mfem build directory
+- `HYPRE_DIR`: Path to hypre source directory
+- `GSLIB_DIR`: Path to gslib source directory
+- `PARMETIS_DIR`: Path to parmetis installation directory
+- `METIS_DIR`: Path to metis installation directory
+- `MUMPS_DIR`: Path to mumps source directory
+- `YAML_DIR`: Path to yaml-cpp installation directory
+- `LIBROM_DIR`: Path to libROM source directory
+
+It is also possible to set any of the above variables as environment variables, which will be read from `cmake` command.
