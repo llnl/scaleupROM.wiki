@@ -91,12 +91,12 @@ sudo make install
 ```
 
 # libROM
-libROM also requires MFEM and all of its dependencies.
+In principle, libROM also requires MFEM and all of its dependencies. However, due to the use of MUMPS in scaleupROM, libROM cannot use the same MFEM used for scaleupROM. For now, we build libROM without MFEM dependency:
 ```
 cd $LIB_DIR
 git clone https://github.com/LLNL/libROM.git
 cd ./libROM
 mkdir ./build && cd ./build
-cmake .. -DCMAKE_TOOLCHAIN_FILE=../cmake/toolchains/simple.cmake -DCMAKE_BUILD_TYPE=${BUILD_TYPE} -DUSE_MFEM=${USE_MFEM} -DMFEM_USE_GSLIB=${MFEM_USE_GSLIB}
+cmake .. -DCMAKE_TOOLCHAIN_FILE=../cmake/toolchains/simple.cmake -DCMAKE_BUILD_TYPE=${BUILD_TYPE} -DUSE_MFEM=OFF
 RUN sudo make -j 16
 ```
