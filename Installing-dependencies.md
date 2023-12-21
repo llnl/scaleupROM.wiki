@@ -89,3 +89,14 @@ cmake ..
 make
 sudo make install
 ```
+
+# libROM
+libROM also requires MFEM and all of its dependencies.
+```
+cd $LIB_DIR
+git clone https://github.com/LLNL/libROM.git
+cd ./libROM
+mkdir ./build && cd ./build
+cmake .. -DCMAKE_TOOLCHAIN_FILE=../cmake/toolchains/simple.cmake -DCMAKE_BUILD_TYPE=${BUILD_TYPE} -DUSE_MFEM=${USE_MFEM} -DMFEM_USE_GSLIB=${MFEM_USE_GSLIB}
+RUN sudo make -j 16
+```
