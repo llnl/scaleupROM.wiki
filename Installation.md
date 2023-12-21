@@ -116,7 +116,6 @@ $LIB_DIR
 |- yaml-cpp
 |- yaml-cpp-install
 |- googletest
-|- googletest-install
 |- libROM
 ```
 
