@@ -4,9 +4,11 @@ We assume that all the dependencies here are installed within one directory `$LI
 export LIB_DIR=/your/preferred/installation/directory
 ```
 
-# MFEM and its dependencies
+# Prerequisites
 
-## hypre
+## MFEM and its dependencies
+
+### hypre
 ```
 cd $LIB_DIR
 wget -O hypre-2.28.0.tar.gz https://github.com/hypre-space/hypre/archive/v2.28.0.tar.gz
@@ -17,7 +19,7 @@ cd ./hypre/src/
 make -j
 ```
 
-## GSLIB
+### GSLIB
 ```
 cd $LIB_DIR
 wget -O gslib-1.0.7.tar.gz https://github.com/gslib/gslib/archive/v1.0.7.tar.gz
@@ -28,7 +30,7 @@ cd ./gslib
 make CC=mpicc -j
 ```
 
-## METIS/ParMETIS
+### METIS/ParMETIS
 ```
 cd $LIB_DIR
 wget -O parmetis-4.0.3.tar.gz https://github.com/LLNL/libROM/raw/master/dependencies/parmetis-4.0.3.tar.gz
@@ -43,7 +45,7 @@ make
 make install
 ```
 
-## MUMPS
+### MUMPS
 We use [mumps](https://github.com/scivision/mumps) repository, though it has a bug in its `FindMETIS.cmake`. We have the replacement file in our repository.
 ```
 cd $LIB_DIR
@@ -56,7 +58,7 @@ cmake --build build
 cmake --install build
 ```
 
-## MFEM
+### MFEM
 ```
 cd $LIB_DIR
 git clone https://github.com/mfem/mfem.git
@@ -67,7 +69,7 @@ ln -s . include && ln -s . lib
 ```
 
 
-# yaml-cpp
+## yaml-cpp
 ```
 cd $LIB_DIR
 git clone https://github.com/jbeder/yaml-cpp.git
@@ -77,7 +79,7 @@ make
 sudo make install
 ```
 
-# GoogleTest
+## GoogleTest
 We use c++11 standard, which GoogleTest stopped supporting after version 1.12.1. We recommend to use the `release-1.12.1`.
 ```
 cd $LIB_DIR
@@ -90,7 +92,7 @@ make
 sudo make install
 ```
 
-# libROM
+## libROM
 In principle, libROM also requires MFEM and all of its dependencies. However, due to the use of MUMPS in scaleupROM, libROM cannot use the same MFEM used for scaleupROM. For now, we build libROM without MFEM dependency:
 ```
 cd $LIB_DIR
@@ -100,3 +102,5 @@ mkdir ./build && cd ./build
 cmake .. -DCMAKE_TOOLCHAIN_FILE=../cmake/toolchains/simple.cmake -DCMAKE_BUILD_TYPE=${BUILD_TYPE} -DUSE_MFEM=OFF
 RUN sudo make -j 16
 ```
+
+# scaleupROM installation
