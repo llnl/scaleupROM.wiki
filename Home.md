@@ -14,4 +14,8 @@ Welcome to the scaleupROM wiki!
 - [Build ROM](Build-ROM)
 - [Single run with ROM and the entire workflow](Single-run-with-ROM-and-the-entire-workflow)
 
+## Data formats
+
+- [Global configuration data format](Global-configuration-data-format)
+
 ## For developers
