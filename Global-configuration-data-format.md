@@ -13,7 +13,17 @@ The global configuration data is stored in HDF5 format. The hierarchy of the dat
 ```
 GROUP "/"
 |- GROUP "components"
-   |- ATTRIBUTE "number_of_components": # integer, number of components
-   |- ATTRIBUTE "0": # string, the name of 0-th component
-   |-
+|  |- ATTRIBUTE "number_of_components": integer, number of components
+|  |- ATTRIBUTE "0": string, name of 0-th component
+|  |- ATTRIBUTE "1": string, name of 1st component
+|  |- ...
+|  |- DATASET "meshes": Array of integers, component index of each subdomain mesh
+|  |- DATASET "configurations": 2d-array of doubles, global location of each subdomain mesh
+|- DATASET "boundary": 2d-array of doubles, global boundary attributes of each subdomain mesh
+|- GROUP "ports"
+   |- ATTRIBUTE "number_of_references": integer, number of reference interfaces
+   |- ATTRIBUTE "0": string, name of 0-th reference interface
+   |- ATTRIBUTE "1": string, name of 1st reference interface
+   |- ...
+   |- DATASET "interface": 2d array of integers, interface information of all global interfaces
 ```
