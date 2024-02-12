@@ -7,3 +7,13 @@ If the global mesh file is provided, MFEM's `SubMesh` supports splitting the glo
 
 # Component topology handler
 For component topology handler, only reference components are provided with MFEM meshes. Domain attributes in mesh files are not used. Global configuration and connection of the reference components are specified using the boundary attributes of the reference meshes.
+
+## Global configuration hdf5 data structure
+The global configuration data is stored in HDF5 format. The hierarchy of the data structure is:
+```
+GROUP "/"
+|- GROUP "components"
+   |- ATTRIBUTE "number_of_components": # integer, number of components
+   |- ATTRIBUTE "0": # string, the name of 0-th component
+   |-
+```
