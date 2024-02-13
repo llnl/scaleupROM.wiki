@@ -79,4 +79,14 @@ An example boundary setup is:
 ```
 [ mesh1-index, mesh2-index, mesh1-battr, mesh2-battr, port-index ]
 ```
-where available `port-index` are listed as `ATTRIBUTE` of `/ports`.
+where available `port-index` are listed as `ATTRIBUTE` of `/ports`. An example interface setup is:
+```
+      DATASET "interface" {
+         DATATYPE  H5T_IEEE_F64LE
+         DATASPACE  SIMPLE { ( 2, 5 ) / ( 2, 5 ) }
+         DATA {
+         (0,0): 0, 1, 2, 4, 0,
+         (1,0): 0, 2, 3, 1, 1
+         }
+      }
+```
