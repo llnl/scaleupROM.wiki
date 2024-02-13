@@ -100,6 +100,7 @@ GROUP "k-th port name"
 |- ATTRIBUTE "comp2": string, the name of component 2
 |- ATTRIBUTE "attr1": boundary attribute of component 1
 |- ATTRIBUTE "attr2": boundary attribute of component 2
-|- DATASET "comp2_configuration": array of 6 doubles, the relative configuration of component 2 with respect to component 1
+|- DATASET "comp2_configuration": array of 6 doubles, the relative configuration of component 2
+                                                      with respect to component 1
 ```
 The dataset `comp2_configuration` follows the same format of the rows in `/components/configuration`.
