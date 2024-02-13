@@ -135,4 +135,4 @@ if __name__ == "__main__":
     example.close()
     example.save('2x2_config.h5')
 ```
-generates a global configuration file that is used in the tutorial for single run.
+generates a global configuration file that is used in [the tutorial for single run](Single-run-with-FOM).
