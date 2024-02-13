@@ -106,7 +106,7 @@ GROUP "k-th port name"
 The dataset `comp2_configuration` follows the same format of the rows in `/components/configuration`.
 
 ## Using python scripts to generate global configuration files
-Manually generating this global configuration file with complex structure is a tedious work. We provide some useful base python classes in `utils/python/config.py`. An application to box-shaped global configurations with random objects is also implemented in `utils/python/box_channel_config.py`. For example,
+Manually generating this global configuration file with complex structure is a tedious work. We provide some useful base python classes in `utils/python/config.py`. An application to box-shaped global configurations with random objects is also implemented in `utils/python/box_channel_config.py`. For example, the following python script with files from `utils/python`
 ```
 # Copy the python files into the same working directory
 import numpy as np
@@ -121,45 +121,18 @@ if __name__ == "__main__":
                  'square': ObjectInSpace('square-square'),
                  'triangle': ObjectInSpace('square-triangle'),
                  'star': ObjectInSpace('square-star'),}
-    
-    # example.addComponent(Empty())
-    
-    # example.addComponent(ObjectInSpace('square-square'))
-    # example.addComponent(ObjectInSpace('square-triangle'))
-    # example.addComponent(ObjectInSpace('square-star'))
 
-    # example.GenerateAllConfigs(0)
-
+    example = BoxChannelConfig(2,2)
     for name, comp in comp_list.items():
-        example = BoxChannelConfig(2,2)
         example.addComponent(comp)
-        example.CreateRandomConfig('box-channel.2x2.%s.h5' % name)
 
-        example = BoxChannelConfig(4,4)
-        example.addComponent(comp)
-        example.CreateRandomConfig('box-channel.4x4.%s.h5' % name)
+    example.addMesh(1, 0) # add circle at first available location
+    example.addMesh(0, 0) # add empty at first available location
+    example.addMesh(2, 0) # add square at first available location
+    example.addMesh(4, 0) # add star at first available location
 
-    test = BoxChannelConfig(2,2)
-    for name, comp in comp_list.items():
-        test.addComponent(comp)
-    test.CreateRandomConfig('box-channel.2x2.random.h5')
 
-    test = BoxChannelConfig(4,4)
-    for name, comp in comp_list.items():
-        test.addComponent(comp)
-    test.CreateRandomConfig('box-channel.4x4.random.h5')
-
-    # avail_faces, avail_locs = example.getAvailableFaces()
-    # # print(avail_locs)
-
-    # example.addMesh(0, avail_locs[-1])
-
-    # # avail_faces, avail_locs = example.getAvailableFaces()
-    # # # print(avail_locs)
-
-    # # example.addMesh(0, avail_locs[-1])
-
-    # example.close()
-    
-    # example.save('channel.4.h5')
+    example.close()
+    example.save('2x2_config.h5')
 ```
+generates a global configuration file that is used in the tutorial for single run.
