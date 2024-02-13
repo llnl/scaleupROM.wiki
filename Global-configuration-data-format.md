@@ -27,3 +27,56 @@ GROUP "/"
    |- ...
    |- DATASET "interface": 2d array of integers, interface information of all global interfaces
 ```
+
+### Datasets in global config file
+- `/components/meshes`: specifies the component index of each subdomain mesh used in the global configuration. The component index is listed as `ATTRIBUTE` of `/components`. For example,
+```
+      DATASET "meshes" {
+         DATATYPE  H5T_STD_I64LE
+         DATASPACE  SIMPLE { ( 3 ) / ( 3 ) }
+         DATA {
+         (0): 0, 1, 1
+         }
+      }
+```
+indicates the 3-mesh system where two reference components are used.
+- `/components/configurations`: specify the global location/direction of each subdomain mesh. Each row is composed of 6 real numbers. The first 3 numbers correspond to translation of the mesh, while the last 3 numbers correspond to rotation of the mesh. Currently only the translation is supported. The following example shows the configuration of 3 meshes where the last 2 meshes are next to the first mesh:
+```
+      DATASET "configuration" {
+         DATATYPE  H5T_IEEE_F64LE
+         DATASPACE  SIMPLE { ( 3, 6 ) / ( 3, 6 ) }
+         DATA {
+         (0,0): 0, 0, 0, 0, 0, 0,
+         (1,0): 1, 0, 0, 0, 0, 0,
+         (2,0): 0, 1, 0, 0, 0, 0
+         }
+      }
+```
+- `/boundary`: specifies global boundaries using the boundary attributes of each subdomain meshes. Each row is composed of 3 integers:
+```
+[ component-battr, mesh-index, global-battr ]
+```
+An example boundary setup is:
+```
+   DATASET "boundary" {
+      DATATYPE  H5T_STD_I64LE
+      DATASPACE  SIMPLE { ( 10, 3 ) / ( 10, 3 ) }
+      DATA {
+      (0,0): 1, 0, 1,
+      (1,0): 1, 1, 1,
+      (2,0): 3, 1, 3,
+      (3,0): 3, 2, 3,
+      (4,0): 2, 1, 2,
+      (5,0): 2, 2, 2,
+      (6,0): 4, 0, 4,
+      (7,0): 4, 2, 4,
+      (8,0): 5, 1, 5,
+      (9,0): 5, 2, 5
+      }
+   }
+```
+- `/ports/interface`: similar to `/boundary`, specify the pair of meshes and boundary attributes. each row is composed of 5 integers:
+```
+[ mesh1-index, mesh2-index, mesh1-battr, mesh2-battr, port-index ]
+```
+where available `port-index` are listed as `ATTRIBUTE` of `/ports`.
