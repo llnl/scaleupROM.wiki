@@ -1,7 +1,7 @@
 > # TL;DR
 > - You can simply use a global mesh where its subdomains specified with domain attributes.
 > - With unit component meshes, you need to specify global configuration in a HDF5 format, which can be complex.
-> - We provide some useful python classes in `utils/python`.
+> - We provide some useful python classes in `utils/python` to auto-generate hdf5-format global configuration.
 
 <img src="https://github.com/LLNL/scaleupROM/assets/16692800/f9f07a03-ebc3-48e1-a3f1-186bd71b7bb3" width=75%>
 
