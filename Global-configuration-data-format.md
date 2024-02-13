@@ -25,6 +25,9 @@ GROUP "/"
    |- ATTRIBUTE "0": string, name of 0-th reference interface
    |- ATTRIBUTE "1": string, name of 1st reference interface
    |- ...
+   |- GROUP "port0 name": data for 0-th reference interface
+   |- GROUP "port1 name": data for 1st reference interface
+   |- ...
    |- DATASET "interface": 2d array of integers, interface information of all global interfaces
 ```
 
@@ -90,3 +93,13 @@ where available `port-index` are listed as `ATTRIBUTE` of `/ports`. An example i
          }
       }
 ```
+- `/ports/port0 name`, `/ports/port1 name`, ...: these groups contain the data for each reference interface. The name of each reference interface is specified in `ATTRIBUTE` of `/ports` with the corresponding port index. Each group has the following structure:
+```
+GROUP "k-th port name"
+|- ATTRIBUTE "comp1": string, the name of component 1
+|- ATTRIBUTE "comp2": string, the name of component 2
+|- ATTRIBUTE "attr1": boundary attribute of component 1
+|- ATTRIBUTE "attr2": boundary attribute of component 2
+|- DATASET "comp2_configuration": array of 6 doubles, the relative configuration of component 2 with respect to component 1
+```
+The dataset `comp2_configuration` follows the same format of the rows in `/components/configuration`.
