@@ -63,7 +63,7 @@ cmake --install build
 cd $LIB_DIR
 git clone https://github.com/mfem/mfem.git
 cd mfem
-git checkout v4.5.2
+git checkout v4.6
 mkdir -p ./build && cd ./build
 cmake .. -DBUILD_SHARED_LIBS=YES -DMFEM_USE_MPI=YES -DMFEM_USE_GSLIB=YES -DMFEM_USE_METIS=YES -DMFEM_USE_METIS_5=YES -DMFEM_USE_MUMPS=YES -DGSLIB_DIR="$LIB_DIR/gslib/build" -DMUMPS_DIR="$LIB_DIR/mumps/build/local"
 make -j 16
@@ -100,6 +100,7 @@ In principle, libROM also requires MFEM and all of its dependencies. However, du
 cd $LIB_DIR
 git clone https://github.com/LLNL/libROM.git
 cd ./libROM
+git checkout mpi-io
 mkdir ./build && cd ./build
 cmake .. -DCMAKE_TOOLCHAIN_FILE=../cmake/toolchains/simple.cmake -DCMAKE_BUILD_TYPE=${BUILD_TYPE} -DUSE_MFEM=OFF
 RUN sudo make -j 16
