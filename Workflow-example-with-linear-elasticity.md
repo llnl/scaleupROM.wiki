@@ -164,7 +164,8 @@ done
 python3 ../../../utils/python/linelast_cwtrain.py bscale basis_scaling scaling.png
 ```
 
-(ADD PLOT HERE)
+![scaling](https://github.com/LLNL/scaleupROM/assets/159055255/f91ce319-fb81-4839-a6f8-10163e51c34e)
+
 
 # Full program with small FOM sampling
 (ADD FULL PROGRAM)
