@@ -1,3 +1,14 @@
+> # TL;DR
+> This example demonstrates how to create component-wise ROM from multiple snapshots of a small FOM.
+> Predictions are then made on a larger FOM configuration.
+> We plot the correlation between relative error, speedup and the number of bases for the ROM.
+> The full code is provided at the end of the page.
+
+
+# Setup
+
+## Large FOM
+
 ```
 # Generate large FOM config
 n=8
@@ -15,6 +26,7 @@ rm linelast.lattice.h5
 
 ```
 
+# Small FOM sampling
 ```
 # Subcomponent sampling
 
@@ -52,7 +64,7 @@ do
 done
 
 ```
-
+# Individual component sampling
 ```
 # Individual sampling
 python3 utils/python/linelast_cwtrain.py cwtrain_mesh build/examples/linelast/meshes
