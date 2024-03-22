@@ -43,7 +43,8 @@ The goal of our approach is to "Train small, predict large", so we want to gener
 The parameterized problem is shown in the figure below. For a rectangular training model, Dirichlet boundary conditions (corresponding to prescribed displacements) and inhomogenous Neumann boundary conditions (corresponding to external forces) are applied to the boundaries.
 
 (ADD FIGURE)
-![ParamProb](https://github.com/LLNL/scaleupROM/assets/65452706/a84f2100-4219-4b6c-8895-5d52090937d8)
+
+![ParamProb](https://github.com/LLNL/scaleupROM/assets/65452706/d20d0d17-f987-485a-8059-6cc4effeeb74)
 
 
 The Dirichlet BCs are parameterized as X, where (WRITE INTERVAL). The inhomogenous Neumann BCs are parameterized as sine functions with an offset: 
