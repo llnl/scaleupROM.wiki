@@ -43,6 +43,8 @@ The goal of our approach is to "Train small, predict large", so we want to gener
 The parameterized problem is shown in the figure below. For a rectangular training model, Dirichlet boundary conditions (corresponding to prescribed displacements) and inhomogenous Neumann boundary conditions (corresponding to external forces) are applied to the boundaries.
 
 (ADD FIGURE)
+![ParamProb](https://github.com/LLNL/scaleupROM/assets/65452706/a84f2100-4219-4b6c-8895-5d52090937d8)
+
 
 The Dirichlet BCs are parameterized as X, where (WRITE INTERVAL). The inhomogenous Neumann BCs are parameterized as sine functions with an offset: 
 
@@ -52,11 +54,13 @@ As can be seen in the above equation, the inhomogenous Neumann BCs are applied w
 
 We enrich the training data by changing the sides of the training model where the Dirichlet and Neumann BCs are applied. Four different snapshot generation runs for four different BC setups are done in total, see the below figure.
 (ADD FIGURE)
+![MultiParamProb](https://github.com/LLNL/scaleupROM/assets/65452706/59e2fff6-0d9e-4618-97eb-179b4278de1e)
 
 ## Small FOM sampling
 In the case of the small FOM sampling, our training model is a small portion of the FOM. The Neumann and Dirichlet boundary conditions are applied to the outer boundaries and the inner boundaries have homogenous boundary conditions, see below figure.
 
 (ADD FIGURE)
+![SmallFOM](https://github.com/LLNL/scaleupROM/assets/65452706/aaf91a1f-aeb2-4c03-aeb6-bc45fea47555)
 
 We start the sampling by creating a configuration file in a similar way to the FOM. The small FOM sampling can be done on a grid of 1x1 grid section (option: `cwtrain_1x1`) or on a grid of 2x2 sections (option: `cwtrain_2x2`). The following code generates four different configuration files, each one corresponding to a different BC setup (see previous section).
 ```
