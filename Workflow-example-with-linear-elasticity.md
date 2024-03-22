@@ -11,8 +11,8 @@
 
 _Above figure: Full Order Model. Prescribed displacements in red. Left boundary is clamped._
 
-We seek to train a component-wise ROM that can accurately predict the deformation field of a linear elastic FOM. The FOM is a lattice structure with prescribed vertical deflection on the left and right boundaries, see fig...
-The FOM lattice is made up of three components: one vertical rod with 512 degrees of freedom (DOFs), one horizontal rod, which is just a rotation of the vertical rod, and one square joint component with 128 DOFs. In total, the FOM lattice consists of X vertical rods, X horizontal rods and X joints, leading to a total FOM dimension of X.
+We seek to train a component-wise ROM that can accurately predict the deformation field of a linear elastic FOM. The FOM is a lattice structure with a clamped left boundary and a prescribed vertical downwards vertical displacement on the right boundary, see above figure.
+The FOM lattice is made up of three components: one vertical rod with 512 degrees of freedom (DOFs), one horizontal rod, which is just a rotation of the vertical rod, and one square joint component with 128 DOFs. In total, the FOM lattice consists of 72 vertical rods, 72 horizontal rods and 81 joints, leading to a total FOM dimension of 84,096.
 
 <img src="https://github.com/LLNL/scaleupROM/assets/65452706/c3478b18-71b6-42ac-b34d-e6d8e1399331" alt="Components" width="800" height="auto">
 
