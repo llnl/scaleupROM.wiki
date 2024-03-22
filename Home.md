@@ -18,7 +18,7 @@ Welcome to the scaleupROM wiki!
 
 - [Global configuration data format](Global-configuration-data-format)
 
-## Advanced Usage
-- [Component-wise training for linear elasticity](Component-wise-training-for-linear-elasticity)
+## Full workflow example
+- [Linear elasticity](Component-wise-training-for-linear-elasticity)
 
 ## For developers
