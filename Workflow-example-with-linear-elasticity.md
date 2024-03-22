@@ -7,7 +7,7 @@
 
 # Problem formulation
 
-![FOM](https://github.com/LLNL/scaleupROM/assets/65452706/00093b12-b027-4cdc-8e1a-511915f7dcd3)
+![FOM](https://github.com/LLNL/scaleupROM/assets/65452706/6401b9ed-ec5b-46e3-ba6c-b82bb5add0cc)
 
 _Above figure: Full Order Model_
 
