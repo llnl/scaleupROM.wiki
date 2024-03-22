@@ -12,13 +12,13 @@ Welcome to the scaleupROM wiki!
 - [Sample generation](Sample-generation)
 - [Train ROM](Train-ROM)
 - [Build ROM](Build-ROM)
-- [Single run with ROM and the entire workflow](Workflow-example-with-linear-elasticity)
+- [Single run with ROM and the entire workflow](Single-run-with-ROM-and-the-entire-workflow)
 
 ## Data formats
 
 - [Global configuration data format](Global-configuration-data-format)
 
 ## Full workflow example
-- [Linear elasticity](Component-wise-training-for-linear-elasticity)
+- [Linear elasticity](Workflow-example-with-linear-elasticity)
 
 ## For developers
