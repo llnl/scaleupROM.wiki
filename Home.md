@@ -12,7 +12,7 @@ Welcome to the scaleupROM wiki!
 - [Sample generation](Sample-generation)
 - [Train ROM](Train-ROM)
 - [Build ROM](Build-ROM)
-- [Single run with ROM and the entire workflow](Single-run-with-ROM-and-the-entire-workflow)
+- [Single run with ROM and the entire workflow](Workflow-example-with-linear-elasticity)
 
 ## Data formats
 
