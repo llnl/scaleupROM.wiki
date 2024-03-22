@@ -7,15 +7,16 @@
 
 # Problem formulation
 
-![FOM](https://github.com/LLNL/scaleupROM/assets/65452706/6401b9ed-ec5b-46e3-ba6c-b82bb5add0cc)
+<img src="https://github.com/LLNL/scaleupROM/assets/65452706/6401b9ed-ec5b-46e3-ba6c-b82bb5add0cc" alt="FOM" width="800" height="auto">
 
-_Above figure: Full Order Model_
+_Above figure: Full Order Model. Prescribed displacements in red. Left boundary is clamped._
 
 We seek to train a component-wise ROM that can accurately predict the deformation field of a linear elastic FOM. The FOM is a lattice structure with prescribed vertical deflection on the left and right boundaries, see fig...
 The FOM lattice is made up of three components: one vertical rod with 512 degrees of freedom (DOFs), one horizontal rod, which is just a rotation of the vertical rod, and one square joint component with 128 DOFs. In total, the FOM lattice consists of X vertical rods, X horizontal rods and X joints, leading to a total FOM dimension of X.
 
-![Components](https://github.com/LLNL/scaleupROM/assets/65452706/c3478b18-71b6-42ac-b34d-e6d8e1399331)
-_Above figure: FOM components_
+<img src="https://github.com/LLNL/scaleupROM/assets/65452706/c3478b18-71b6-42ac-b34d-e6d8e1399331" alt="Components" width="800" height="auto">
+
+_Above figure: FOM components. Dimensions in black text, boundary attributes in blue text. _
 
 We use the following script to generate the large FOM configuration file, assuming that the current work directory is the main `scaleupROM` folder. Here, `n` is the number of grid sections in each dimension (so the total number of joints is `(n+1)^2` and the number of rods of each type is `n * (n-1)`)
 ```
