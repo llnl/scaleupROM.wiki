@@ -42,26 +42,42 @@ The goal of our approach is to "Train small, predict large", so we want to gener
 ## Parameterized problem with BC rotation
 The parameterized problem is shown in the figure below. For a rectangular training model, Dirichlet boundary conditions (corresponding to prescribed displacements) and inhomogenous Neumann boundary conditions (corresponding to external forces) are applied to the boundaries.
 
-(ADD FIGURE)
+<img src="https://github.com/LLNL/scaleupROM/assets/65452706/c3ecbdf4-a724-4795-9adf-cfcf193e9826" alt="ParamProb" width="500" height="auto">
 
-![ParamProb](https://github.com/LLNL/scaleupROM/assets/65452706/d20d0d17-f987-485a-8059-6cc4effeeb74)
+_Above figure: Parameterized Problem. Prescribed displacements in red. Applied external forces in blue._
 
+The Dirichlet BCs are parameterized as $u = [u_x, u_y]$, where $0 \leq u_x, u_y \leq 10 $. The inhomogenous Neumann BCs are parameterized as sine functions with an offset: 
 
-The Dirichlet BCs are parameterized as X, where (WRITE INTERVAL). The inhomogenous Neumann BCs are parameterized as sine functions with an offset: 
+$$  F_i(x,y) = \begin{pmatrix}
+f_i^x + \alpha_i^x * \sin\left(2\pi \cdot \lambda_i^x \cdot \left(\frac{x}{6.0} + \gamma_i^x \right)\right)  \text{if} \:p_i^x \geq 0.5 \\\ f_i^y + \alpha_i^y * \sin\left(2\pi \cdot \lambda_i^y \cdot \left(\frac{y}{6.0} + \gamma_i^y \right)\right) \text{if} \:p_i^y \geq 0.5
+\end{pmatrix} $$
 
-(ADD EQUATION)
+$$
+\begin{align*}
+-20 &\leq f_i^x, f_i^y \leq 20 \\\
+-10 &\leq \alpha_i^x, \alpha_i^y \leq 10 \\\
+0.1 &\leq \lambda_i^x, \lambda_i^y  \leq 1 \\\
+0 &\leq \gamma_i^x, \gamma_i^y \leq 1 \\\
+0 &\leq p_i^x, p_i^y \leq 1 \\\
+\end{align*}
+$$
 
-As can be seen in the above equation, the inhomogenous Neumann BCs are applied with a sampled uniform probability X. 
+In the training data generation, all parameters are sampled with a uniform probability distribution over their interval.
 
 We enrich the training data by changing the sides of the training model where the Dirichlet and Neumann BCs are applied. Four different snapshot generation runs for four different BC setups are done in total, see the below figure.
-(ADD FIGURE)
-![MultiParamProb](https://github.com/LLNL/scaleupROM/assets/65452706/59e2fff6-0d9e-4618-97eb-179b4278de1e)
+
+<img src="https://github.com/LLNL/scaleupROM/assets/65452706/59e2fff6-0d9e-4618-97eb-179b4278de1e" alt="MultiParamProb" width="800" height="auto">
+
+_Above figure: Parameterized Problem Permutations. Prescribed displacements in red. Applied external forces in blue. BC setup ID in black._
+
 
 ## Small FOM sampling
-In the case of the small FOM sampling, our training model is a small portion of the FOM. The Neumann and Dirichlet boundary conditions are applied to the outer boundaries and the inner boundaries have homogenous boundary conditions, see below figure.
+In the case of the small FOM sampling, our training model is a small portion of the FOM. The Neumann and Dirichlet boundary conditions are applied to the outer boundaries and the inner boundaries have homogenous boundary conditions.
 
-(ADD FIGURE)
-![SmallFOM](https://github.com/LLNL/scaleupROM/assets/65452706/aaf91a1f-aeb2-4c03-aeb6-bc45fea47555)
+<img src="https://github.com/LLNL/scaleupROM/assets/65452706/e36630b0-b39a-4511-97af-45487318220a" alt="SmallFOM" width="500" height="auto">
+
+_Above figure: Small FOM for BC setup 0. Note that the inner boundaries doesn't have prescribed boundary conditions or applied forces_
+
 
 We start the sampling by creating a configuration file in a similar way to the FOM. The small FOM sampling can be done on a grid of 1x1 grid section (option: `cwtrain_1x1`) or on a grid of 2x2 sections (option: `cwtrain_2x2`). The following code generates four different configuration files, each one corresponding to a different BC setup (see previous section).
 ```
@@ -174,4 +190,71 @@ python3 ../../../utils/python/linelast_cwtrain.py bscale basis_scaling scaling.p
 
 
 # Full program with small FOM sampling
-(ADD FULL PROGRAM)
+```
+n=8
+python3 utils/python/linelast_comp.py lattice_cantilever $n $n
+
+# Copy FOM config to source directory
+rm examples/linelast/config/linelast.lattice.h5
+cp linelast.lattice.h5 examples/linelast/config
+
+# Copy FOM config to build directory
+rm build/examples/linelast/config/linelast.lattice.h5
+cp linelast.lattice.h5 build/examples/linelast/config
+
+# Remove FOM config file in main directory
+rm linelast.lattice.h5
+
+# Create configs for componentwise training
+python3 utils/python/linelast_cwtrain.py cwtrain_1x1
+
+# Copy to examples and build folders
+for i in {0..3}
+do
+    rm examples/linelast/config/linelast.comp_train$i.h5
+    cp linelast.comp_train$i.h5 examples/linelast/config
+
+    rm build/examples/linelast/config/linelast.comp_train$i.h5
+    cp linelast.comp_train$i.h5 build/examples/linelast/config
+
+    rm linelast.comp_train$i.h5
+done
+
+cd ~/build/examples/linelast
+
+# Sample generation
+n_samp=100
+for i in {0..3}
+do
+    echo "Training $i"
+    ../../bin/main -i linelast.comp_train.yml -f main/mode=sample_generation:mesh/component-wise/global_config="config/linelast.comp_train$i.h5":sample_generation/file_path/prefix="linelast_cwtrain$i":sample_generation/random_sample_generator/number_of_samples=$n_samp
+done
+
+for i in {0..3}
+do
+    echo "Rename $i"
+    mv linelast_cwtrain$i\_sample_joint2D_snapshot.000000 linelast_cwtrain_sample_joint2D_snapshot$i\.000000
+    mv linelast_cwtrain$i\_sample_rod2D_H_snapshot.000000 linelast_cwtrain_sample_rod2D_H_snapshot$i\.000000
+    mv linelast_cwtrain$i\_sample_rod2D_V_snapshot.000000 linelast_cwtrain_sample_rod2D_V_snapshot$i\.000000
+done
+
+../../bin/main -i linelast.comp_train.yml -f main/mode=train_rom:basis/tags/0/snapshot_format/maximum=3:basis/tags/1/snapshot_format/maximum=3:basis/tags/2/snapshot_format/maximum=3
+
+# Create directory for basis scaling.
+mkdir basis_scaling
+
+# Run basis scaling
+for n in 2 4 6 8 10 12 16 20 24 28 32 40 48 56 64 72 80 88 96 104 112 120 128
+do
+    nn=$((4*$n))
+    echo "Prediction $n"
+    # Building ROM
+    ../../bin/main -i linelast.comp_train.yml -f main/mode=build_rom:main/use_rom=true:basis/tags/0/number_of_basis=$n:basis/tags/1/number_of_basis=$nn:basis/tags/2/number_of_basis=$nn
+
+    # Single run with larger FOM configuration
+    ../../bin/main -i linelast.comp_train.yml -f main/use_rom=true:mesh/component-wise/global_config="config/linelast.lattice.h5":parameterized_problem/name="linelast_disp_lattice":single_run/linelast_disp_lattice/rdisp_f=1.0:basis/tags/0/number_of_basis=$n:basis/tags/1/number_of_basis=$nn:basis/tags/2/number_of_basis=$nn -o "basis_scaling/comparison$n.h5"
+done
+
+# Plot results
+python3 ../../../utils/python/linelast_cwtrain.py bscale basis_scaling scaling.png
+```
