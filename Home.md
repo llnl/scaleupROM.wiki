@@ -20,5 +20,6 @@ Welcome to the scaleupROM wiki!
 
 ## Full workflow example
 - [Linear elasticity](Workflow-example-with-linear-elasticity)
+- [Linear elasticity, complex components and meshing with GMSH](Linear-elasticity-workflow-example-with-meshing-of-complicated-components)
 
 ## For developers
