@@ -4,7 +4,8 @@
 > * We plot the correlation between relative error, speedup and the number of bases for the ROM.
 > * The full code is provided at the end of the page.
 
-*NB: The reader is assumed to previously have read the linear elasticity workflow example for a simpler FOM*
+*NB: The reader is assumed to previously have read the [linear elasticity workflow example](Workflow-example-with-linear-elasticity) for a simpler FOM*
+
 
 # Full order model
 The full order model is a two dimensional frame structure subjected to a wind load `Pw = 0.5 kN/m` and a gravity load `Pg`. The material of the structure is steel, with a Young's modulus `E = 211 GPa`. The frame structure has a width `w = 0.01m`, and a density of `7870 kg/m3`, and the gravitational acceleration is assumed to be `g = 9.81m/s2`, leading to a gravity load `Pg = 0.01 * 7870 * 9.81 = 0.772 kN/m2`. 
