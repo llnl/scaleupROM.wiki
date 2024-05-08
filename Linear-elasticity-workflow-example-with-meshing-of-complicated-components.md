@@ -9,19 +9,25 @@
 # Full order model
 The full order model is a two dimensional frame structure subjected to a wind load `Pw = 0.5 kN/m` and a gravity load `Pg`. The material of the structure is steel, with a Young's modulus `E = 211 GPa`. The frame structure has a width `w = 0.01m`, and a density of `7870 kg/m3`, and the gravitational acceleration is assumed to be `g = 9.81m/s2`, leading to a gravity load `Pg = 0.01 * 7870 * 9.81 = 0.772 kN/m2`. 
 
-![FOM](https://github.com/LLNL/scaleupROM/assets/159055255/70b2d853-469c-4bd1-839b-e5c8bd3ce8a4)
+<img src="https://github.com/LLNL/scaleupROM/assets/65452706/16aaa59c-f9aa-4577-a6e5-6344834cfb5a" alt="FOM" width="800" height="auto">
 
+_Above figure: Full Order Model. Applied wind load in red. Bottom boundary is clamped. Blue text denotes the gravity load. NB: the gravity load is applied at all components_
 
 The FOM components in this case consists of a 200mm x 200mm joint component, connecting beam and column components. The beam component has been designed to efficiently carry a uniformly distributed load. It has a length of 6000mm, a smallest heigh of 200mm and a largest height of 400mm. The column is designed for improved buckling resistance. It has a height of 4000mm, a smallest width of 200mm and a largest width of 400mm.
 
-![Components](https://github.com/LLNL/scaleupROM/assets/159055255/c0160498-f4b9-4969-a973-1ed97f27b609)
+<img src="https://github.com/LLNL/scaleupROM/assets/65452706/99b2f0ce-7ab3-449a-9f98-4238968886a3" alt="Components" width="800" height="auto">
+
+_Above figure: FOM components. Dimensions in black text (unit: m), boundary attributes in blue text._
 
 
 # Meshing of components
 
 The complicated component geometry makes it important to properly define the meshes. This can be done quite straightforwardly with the GMSH software. In this section, we provide a walkthrough for how to create the mesh for the beam component using an GMSH script (to be saved in `.geo` file format). The meshing of the column, and joint components are done in a similar way. The beam geometry is described in the below figure. Note that there are four different boundary attributes that will be assigned to the mesh. Also note that one of the edges is a spline curve.
 
-![Beam](https://github.com/LLNL/scaleupROM/assets/159055255/8f058504-5381-4c77-8f23-19b930bde045)
+
+<img src="https://github.com/LLNL/scaleupROM/assets/65452706/9c4badd0-c861-4eec-a812-9a1dba60a339" alt="Beam geometry" width="800" height="auto">
+
+_Above figure: Beam component geometry. Points in local coordinate system in red, boundary attributes in blue text._
 
 The following code defines the unmeshed geometry of the beam:
 
@@ -155,22 +161,23 @@ f_i^x + \alpha_i^x * \sin\left(2\pi \cdot \lambda_i^x \cdot \left(\frac{x}{6.0} 
 
 The FOM of this example differs from the previous one in that there is a body force corresponding to the gravitational load present. This motivates us to include a parameterized body force to the training sets, this force is evenly distributed over the small FOM training model for each snapshot generation case and denoted `F4` in the below picture. 
 
-![MultiParamProb](https://github.com/LLNL/scaleupROM/assets/159055255/d0f6e5af-f860-408c-a341-e8f62a5e2b2e)
+<img src="https://github.com/LLNL/scaleupROM/assets/65452706/abafff40-aa61-4722-9270-00c66f4225dd" alt="MultiParamProb" width="800" height="auto">
+
+_Above figure: Parameterized Problem Permutations. Prescribed displacements in red. Applied external forces in blue. Body force in purple. BC setup ID in black._
 
 The following ranges where used to sample our parameters:
 
 $$
 \begin{align*}
--50 *10^3 &\leq f_i^x, f_i^y \leq 50 *10^3, i \in {1, 2, 3}\\\
--5 *10^3 &\leq f_i^x, f_i^y \leq 5 *10^3 , i \in {4}\\\
--50 *10^3 &\leq \alpha_i^x, \alpha_i^y \leq 50 *10^3, i \in {1, 2, 3} \\\
--5 *10^3 &\leq \alpha_i^x, \alpha_i^y \leq 5 *10^3, i \in {4} \\\
+-50 \cdot 10^3 &\leq f_i^x, f_i^y \leq 50  \cdot 10^3, i \in {1, 2, 3} \\\
+-5 \cdot 10^3 &\leq f_i^x, f_i^y \leq 5 \cdot 10^3 , i \in {4} \\\
+-50 \cdot 10^3 &\leq \alpha_i^x, \alpha_i^y \leq 50 \cdot 10^3, i \in {1, 2, 3} \\\
+-5 \cdot 10^3 &\leq \alpha_i^x, \alpha_i^y \leq 5 \cdot 10^3, i \in {4} \\\
 0.1 &\leq \lambda_i^x, \lambda_i^y  \leq 1, i \in {1, \ldots, 4} \\\
 0 &\leq \gamma_i^x, \gamma_i^y \leq 1, i \in {1, \ldots, 4} \\\
 0 &\leq p_i^x, p_i^y \leq 1, i \in {1, \ldots, 4} \\\
 \end{align*}
 $$
-
 
 ```
 # Subcomponent sampling
@@ -245,6 +252,7 @@ plt.title('Advanced component SV spectrum')
 ```
 
 ![output](https://github.com/LLNL/scaleupROM/assets/159055255/facec7ce-9a7b-40c0-b293-5e6a9533b7d2)
+_Above figure: Singular value spectrum for advanced component ROMs_
 
 # Large scale prediction
 
