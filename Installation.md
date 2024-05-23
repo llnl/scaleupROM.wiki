@@ -5,6 +5,8 @@ Users on LC quartz can simply run the following script:
 ./script/install_quartz.bash
 ```
 
+Otherwise, the detailed instruction is down below:
+
 # Installation directory
 We assume that all the dependencies here are installed within one directory `$LIB_DIR`. We save it as an environment variable,
 ```
